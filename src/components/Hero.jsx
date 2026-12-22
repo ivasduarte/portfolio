@@ -11,15 +11,15 @@ export default function Hero({ content }) {
       className="min-h-[50vh] flex flex-col justify-center items-center md:items-end text-center md:text-right w-full pt-20 md:pt-32 pb-16"
     >
       <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6 md:mb-8">
-        <span className="text-[#d4b28c]">{content.name}</span>
+        <span className="text-(--accent)">{content.name}</span>
       </h1>
 
       <div className="font-mono text-sm sm:text-base md:text-lg leading-relaxed min-h-30 max-w-full md:max-w-162.5">
         {content.typewriter.map((_, index) => (
-          <div key={index} className="min-h-6 mb-2 text-[#d4b28c]">
+          <div key={index} className="min-h-6 mb-2 text-(--accent)">
             {displayedLines[index]}
             {currentLine === index && (
-              <span className="inline-block w-0.5 h-[1.1em] bg-[#d4b28c] ml-0.5 animate-pulse align-text-bottom"></span>
+              <span className="inline-block w-0.5 h-[1.1em] bg-(--accent) ml-0.5 animate-pulse align-text-bottom"></span>
             )}
           </div>
         ))}

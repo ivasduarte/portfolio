@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { FaMoon, FaSun, FaBars, FaTimes } from "react-icons/fa";
 import logo from "../assets/logo.png";
 
@@ -15,8 +16,15 @@ export default function Navbar({
 
   const handleLinkClick = () => setMenuOpen(false);
 
+  // Repõe as secções no DOM antes de o browser seguir a âncora
+  const handleAnchorClick = (event) => {
+    if (isOpenBook && event.target.closest('a[href^="#"]')) {
+      flushSync(toggleOpenBook);
+    }
+  };
+
   return (
-    <nav className="fixed top-0 w-full z-50 backdrop-blur-md border-b border-[#d4b28c]/20 transition-colors duration-300 flex justify-between items-center px-12 py-4 bg-[#f5f2eb]/95 text-[#2c2925] dark:bg-slate-900/85 dark:text-slate-200">
+    <nav onClickCapture={handleAnchorClick} className="fixed top-0 w-full z-50 backdrop-blur-md border-b border-[#d4b28c]/20 transition-colors duration-300 flex justify-between items-center px-12 py-4 bg-[#f5f2eb]/95 text-[#2c2925] dark:bg-slate-900/85 dark:text-slate-200">
       {/* Logo */}
       <a
         href="#inicio"
@@ -195,7 +203,7 @@ export default function Navbar({
             {content.projects}
           </a>
           <a
-            href="#personal-projects"
+            href="#projetos-pessoais"
             onClick={handleLinkClick}
             className="font-semibold text-[0.9rem] hover:text-[#d4b28c] transition-colors py-2 border-b border-slate-700/10 dark:border-slate-700/50"
           >

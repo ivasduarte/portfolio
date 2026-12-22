@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import useTheme from "./application/useTheme";
 import useLaptopZoom from "./hooks/useLaptopZoom";
 import ptData from "./data/pt.json";
 import enData from "./data/en.json";
@@ -14,7 +15,7 @@ import fundoMobile from "./assets/fundo-movel.png";
 
 export default function App() {
   const [language, setLanguage] = useState("pt");
-  const [theme, setTheme] = useState("dark");
+  const { theme, toggleTheme } = useTheme();
   const [isOpenBook, setIsOpenBook] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
@@ -35,11 +36,9 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
+    document.documentElement.lang = language;
+  }, [language]);
 
-  const toggleTheme = () =>
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   const toggleLanguage = () =>
     setLanguage((prev) => (prev === "pt" ? "en" : "pt"));
   const toggleOpenBook = () => setIsOpenBook((prev) => !prev);
@@ -47,7 +46,7 @@ export default function App() {
   if (isLoading) return <Loader />;
 
   return (
-    <div className="relative min-h-screen pt-24 bg-slate-900 text-slate-200 overflow-x-hidden">
+    <div className="relative min-h-screen pt-24 bg-(--bg) text-(--fg) overflow-x-hidden">
       {/* Imagem de fundo com opacidade original de 0.7 e zoom focado no portátil */}
       <div
         aria-hidden="true"
@@ -56,7 +55,7 @@ export default function App() {
           backgroundImage: `url(${isMobile ? fundoMobile : fundoDesktop})`,
           transformOrigin: zoom.origin,
           transform: isOpenBook ? `scale(${zoom.k})` : "scale(1)",
-          opacity: isOpenBook ? 1 : 0.7,
+          opacity: isOpenBook ? 1 : "var(--scene-opacity)",
           filter: isOpenBook ? "brightness(0.8)" : "none",
           transition:
             "transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease, filter 0.8s ease",
@@ -75,7 +74,7 @@ export default function App() {
         />
 
         {isOpenBook ? (
-          <OpenBookTerminal content={content} screen={zoom.screen} />
+          <OpenBookTerminal screen={zoom.screen} />
         ) : (
           <>
             <MainPortfolio content={content} />

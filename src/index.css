@@ -4,7 +4,7 @@
   --font-mono: "Anonymous Pro", monospace;
 }
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @keyframes progress {
   0% { transform: scaleX(0); }
@@ -12,6 +12,11 @@
 }
 
 @layer base {
+  body {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
   button:not(:disabled) {
     cursor: pointer;
   }
@@ -31,10 +36,18 @@
 }
 
 :root {
+  color-scheme: light;
+  --bg: #f5f2eb;
+  --fg: #2c2925;
+  --scene-opacity: 0.3;
   --accent: #8c6d53;
   --accent-glow: rgba(140, 109, 83, 0.2);
 }
-.dark {
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --fg: #e2e8f0;
+  --scene-opacity: 0.7;
   --accent: #d4b28c;
   --accent-glow: rgba(212, 178, 140, 0.3);
 }

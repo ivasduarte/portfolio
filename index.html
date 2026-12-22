@@ -1,8 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem("portfolio:theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {}
+    </script>
     <title>Iva Duarte Silva - Portfolio</title>
     <!-- Google Fonts: Poppins e Anonymous Pro -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

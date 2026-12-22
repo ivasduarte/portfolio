@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { FaBookOpen } from "react-icons/fa";
 
-export default function OpenBookTerminal({ content, screen }) {
+export default function OpenBookTerminal({ screen }) {
   const [isVisible, setIsVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
@@ -36,7 +36,7 @@ export default function OpenBookTerminal({ content, screen }) {
       style={containerStyle}
     >
       <div
-        className={`w-full max-w-200 mx-auto bg-transparent py-4 md:py-6 transition-opacity duration-500 ${
+        className={`w-full max-w-200 mx-auto rounded-xl px-3 md:px-0 bg-slate-900/90 md:bg-transparent py-4 md:py-6 transition-opacity duration-500 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
       >
