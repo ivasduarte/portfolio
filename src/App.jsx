@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import useTheme from "./application/useTheme";
-import useLaptopZoom from "./hooks/useLaptopZoom";
 import ptData from "./data/pt.json";
 import enData from "./data/en.json";
 
@@ -9,20 +8,17 @@ import Footer from "./components/Footer";
 import Loader from "./components/Loader";
 import MainPortfolio from "./pages/MainPortfolio";
 import OpenBookTerminal from "./pages/OpenBookTerminal";
-
-import fundoDesktop from "./assets/fundo.png";
-import fundoMobile from "./assets/fundo-movel.png";
+import DeskScene from "./presentation/scene/DeskScene";
 
 export default function App() {
   const [language, setLanguage] = useState("pt");
   const { theme, toggleTheme } = useTheme();
-  const [isOpenBook, setIsOpenBook] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const [setIsMobile] = useState(window.innerWidth < 768);
+  const [focus, setFocus] = useState("overview");
+  const isOpenBook = focus === "desk_laptop";
 
   const content = language === "pt" ? ptData : enData;
-
-  const zoom = useLaptopZoom();
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
@@ -41,28 +37,22 @@ export default function App() {
 
   const toggleLanguage = () =>
     setLanguage((prev) => (prev === "pt" ? "en" : "pt"));
-  const toggleOpenBook = () => setIsOpenBook((prev) => !prev);
+  const toggleOpenBook = () =>
+    setFocus(isOpenBook ? "overview" : "desk_laptop");
 
   if (isLoading) return <Loader />;
 
   return (
     <div className="relative min-h-screen pt-24 bg-(--bg) text-(--fg) overflow-x-hidden">
       {/* Imagem de fundo com opacidade original de 0.7 e zoom focado no portátil */}
-      <div
-        aria-hidden="true"
-        className="fixed top-15 left-0 w-screen h-screen z-0 bg-cover bg-center bg-no-repeat pointer-events-none"
-        style={{
-          backgroundImage: `url(${isMobile ? fundoMobile : fundoDesktop})`,
-          transformOrigin: zoom.origin,
-          transform: isOpenBook ? `scale(${zoom.k})` : "scale(1)",
-          opacity: isOpenBook ? 1 : "var(--scene-opacity)",
-          filter: isOpenBook ? "brightness(0.8)" : "none",
-          transition:
-            "transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease, filter 0.8s ease",
-        }}
-      ></div>
+        <DeskScene
+          focus={focus}
+          onFocusChange={setFocus}
+          theme={theme}
+          renderLaptop={(screen) => <OpenBookTerminal content={content} screen={screen} /> }
+        />
 
-      <div className="relative z-10">
+      <div className="relative z-10 pointer-events-none [&_:is(nav,main,footer)]:pointer-events-auto">
         <Navbar
           content={content.nav}
           theme={theme}
@@ -73,14 +63,10 @@ export default function App() {
           toggleOpenBook={toggleOpenBook}
         />
 
-        {isOpenBook ? (
-          <OpenBookTerminal screen={zoom.screen} />
-        ) : (
-          <>
-            <MainPortfolio content={content} />
-            <Footer content={content.footer} />
-          </>
-        )}
+        <div hidden={focus !== "overview"}>
+          <MainPortfolio content={content} />
+          <Footer content={content.footer} />
+        </div>
       </div>
     </div>
   );

@@ -1,0 +1,28 @@
+.scene { position: fixed; inset: 0; overflow: hidden; background: #171c28; }
+.scene-world { position: absolute; transform-origin: 0 0; will-change: transform; }
+.scene-art, .scene-hotspots { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-art { transition: filter 0.6s ease; }
+.scene-lamp {
+  position: absolute; width: 18vh; aspect-ratio: 1; translate: -50% -50%;
+  background: radial-gradient(circle, #ffd59a 0%, transparent 70%);
+  mix-blend-mode: screen; pointer-events: none; transition: opacity 0.6s ease;
+}
+[data-scene-theme="dark"] .scene-art { filter: brightness(0.8); }
+[data-scene-theme="dark"] .scene-lamp { opacity: 0.7; }
+[data-scene-theme="light"] .scene-art { filter: brightness(1.18) saturate(0.92); }
+[data-scene-theme="light"] .scene-lamp { opacity: 0.2; }
+.scene-notebook { fill: #6b4c39; stroke: #e8ddca; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.scene-hit {
+  fill: transparent; stroke: transparent; stroke-width: 2; vector-effect: non-scaling-stroke;
+  cursor: pointer; outline: none; transition: fill 0.2s, stroke 0.2s;
+}
+.scene-hit:hover, .scene-hit:focus-visible { fill: rgb(212 178 140 / 0.14); stroke: #d4b28c; }
+.scene-controls { position: fixed; left: 1rem; bottom: 1rem; z-index: 55; display: flex; gap: 0.5rem; }
+.scene-controls button {
+  cursor: pointer; padding: 0.6rem 1rem; border-radius: 0.5rem;
+  border: 1px solid #d4b28c; background: rgb(15 23 42 / 0.9); color: #e2e8f0;
+}
+.scene-gallery {
+  position: fixed; right: 1rem; bottom: 5rem; z-index: 40; width: min(22rem, 90vw);
+  padding: 1rem; border-radius: 0.75rem; background: rgb(15 23 42 / 0.92); color: #e2e8f0;
+}
